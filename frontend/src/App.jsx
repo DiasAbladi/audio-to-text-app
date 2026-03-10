@@ -6,6 +6,7 @@ import Analytics from './Analytics';
 import History from './History';
 import Profile from './Profile';
 import WaveSurfer from 'wavesurfer.js'; // ЖАҢА КІТАПХАНА ҚОСЫЛДЫ
+import { Analytics as VercelAnalytics } from '@vercel/analytics/react';
 import './App.css';
 
 // ЖАҢА: Әдемі Аудио Толқын (Waveform) Плеері Компоненті
@@ -572,6 +573,7 @@ function App() {
           </div>
         )}
       </main>
+      <VercelAnalytics />
     </div>
   );
 }
