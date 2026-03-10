@@ -193,7 +193,7 @@ function App() {
       const currentFullText = finalText + interimText;
       if (currentFullText.trim().length > 5) {
         setIsAiLoading(true);
-        axios.post('http://localhost:3001/analyze-text', { text: currentFullText })
+        axios.post('https://audio-api-dias.onrender.com/analyze-text', { text: currentFullText })
           .then(res => setAiAnalysis(res.data.aiAnalysis))
           .catch(err => console.error(err))
           .finally(() => setIsAiLoading(false));
@@ -215,7 +215,7 @@ function App() {
     const text = finalText + interimText;
     if (!text.trim()) return;
     try {
-      await axios.post('http://localhost:3001/save-realtime', { text, language, userId: user.id });
+      await axios.post('https://audio-api-dias.onrender.com/save-realtime', { text, language, userId: user.id });
       setSavedMsg(' Жүйеге сәтті сақталды!');
       setTimeout(() => setSavedMsg(''), 3000);
     } catch {
@@ -227,7 +227,7 @@ function App() {
   const handleSaveFile = async () => {
     if (!fileResultText.trim()) return;
     try {
-      await axios.post('http://localhost:3001/save-realtime', { text: fileResultText, language, userId: user.id });
+      await axios.post('https://audio-api-dias.onrender.com/save-realtime', { text: fileResultText, language, userId: user.id });
       setSavedMsg('✅ Жүйеге сәтті сақталды!');
       setTimeout(() => setSavedMsg(''), 3000);
     } catch {
@@ -241,7 +241,7 @@ function App() {
     setTranslating(true);
     setTranslatedText('');
     try {
-      const response = await axios.post('http://localhost:3001/translate', { text: textToTranslate, targetLang: translateLang });
+      const response = await axios.post('https://audio-api-dias.onrender.com/translate', { text: textToTranslate, targetLang: translateLang });
       setTranslatedText(response.data.translatedText);
     } catch {
       alert('Аудару кезінде қате шықты.');
@@ -255,7 +255,7 @@ function App() {
     setRealtimeTranslating(true);
     setRealtimeTranslatedText('');
     try {
-      const response = await axios.post('http://localhost:3001/translate', { text: textToTranslate, targetLang: translateLang });
+      const response = await axios.post('https://audio-api-dias.onrender.com/translate', { text: textToTranslate, targetLang: translateLang });
       setRealtimeTranslatedText(response.data.translatedText);
     } catch {
       alert('Аудару кезінде қате шықты.');
@@ -282,7 +282,7 @@ function App() {
     formData.append('userId', user.id); 
 
     try {
-      const response = await axios.post('http://localhost:3001/transcribe', formData, {
+      const response = await axios.post('https://audio-api-dias.onrender.com/transcribe', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setFileResultText(response.data.text);
@@ -299,7 +299,7 @@ function App() {
   const handleDownload = async (textToDownload, format) => {
     if (!textToDownload) return;
     try {
-      const response = await axios.post('http://localhost:3001/download',
+      const response = await axios.post('https://audio-api-dias.onrender.com/download',
         { text: textToDownload, format },
         { responseType: 'blob' }
       );

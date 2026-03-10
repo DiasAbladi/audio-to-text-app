@@ -30,7 +30,7 @@ const fetchHistory = async () => {
       if (filterDateFrom) params.dateFrom = filterDateFrom;
       if (filterDateTo) params.dateTo = filterDateTo;
 
-      const response = await axios.get('http://localhost:3001/history', { params });
+      const response = await axios.get('https://audio-api-dias.onrender.com/history', { params });
       setRecords(response.data);
     } catch (err) {
       console.error('Тарихты алу қатесі:', err);
@@ -47,7 +47,7 @@ const fetchHistory = async () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Бұл жазбаны шынымен өшіресіз бе?')) return;
     try {
-      await axios.delete(`http://localhost:3001/history/${id}`);
+      await axios.delete(`https://audio-api-dias.onrender.com/history/${id}`);
       setRecords((prev) => prev.filter((r) => r.id !== id));
       if (selectedRecord?.id === id) setSelectedRecord(null);
     } catch (err) {
@@ -59,7 +59,7 @@ const fetchHistory = async () => {
   const handleDownload = async (text, format) => {
     try {
       const response = await axios.post(
-        'http://localhost:3001/download',
+        'https://audio-api-dias.onrender.com/download',
         { text, format },
         { responseType: 'blob' }
       );

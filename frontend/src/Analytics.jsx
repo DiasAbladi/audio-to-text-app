@@ -35,8 +35,8 @@ function Analytics({ user }) {
     setLoading(true);
     try {
       // ЖАҢА: Сұраныстарға userId қосып жібереміз
-      const response = await axios.get('http://localhost:3001/analytics', { params: { userId: user.id } });
-      const historyRes = await axios.get('http://localhost:3001/history', { params: { userId: user.id } });
+      const response = await axios.get('https://audio-api-dias.onrender.com/analytics', { params: { userId: user.id } });
+      const historyRes = await axios.get('https://audio-api-dias.onrender.com/history', { params: { userId: user.id } });
       
       const allRecords = historyRes.data;
 
