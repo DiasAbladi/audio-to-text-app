@@ -360,6 +360,8 @@ app.get('/analytics', async(req, res) => {
     }
 });
 
-app.listen(port, () => {
-    console.log(`✅ Бэкенд қосылды: http://localhost:${port}`);
+const PORT = process.env.PORT || 3001; // Render өз портын береді, ал компьютерде 3001 істей береді
+
+app.listen(PORT, () => {
+    console.log(`✅ Бэкенд қосылды. Порт: ${PORT}`);
 });
