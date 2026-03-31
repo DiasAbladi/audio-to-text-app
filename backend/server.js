@@ -25,7 +25,7 @@ const upload = multer({
     limits: { fileSize: 100 * 1024 * 1024 }
 });
 
-const ELEVENLABS_API_KEY = 'sk_3b28ad930a1b028411e91c67db15dcde389d545201ae2054';
+const ELEVENLABS_API_KEY = 'sk_2b16ea7a5bf340096b92a79c30f6620df9c8d2795202eddf';
 const SUPABASE_URL = 'https://mcgwgrqwcblbsaknupwm.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dsGvPFEjyQAbaxj-KXGhow_sJ11MYmt';
 const GEMINI_API_KEY = 'AIzaSyDdrrQU14Jhx1xPIpA2lbsa7LcuAHk1E0A'; 
